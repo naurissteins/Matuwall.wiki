@@ -8,11 +8,7 @@ The default directory is:
 ~/Pictures/Wallpapers
 ```
 
-Supported formats:
-
-- JPEG
-- PNG
-- WebP
+Supported formats: `JPEG`, `PNG`, `WebP`. Video files are not supported yet
 
 Use another directory for one run:
 
@@ -22,7 +18,7 @@ matuwall -d ~/Pictures/Photography
 
 ## 2. Choose a backend
 
-The default backend is `awww`.
+The default backend is `awww`
 
 Use `sweetbg` once:
 
@@ -36,7 +32,7 @@ Detect a running backend:
 matuwall -b auto
 ```
 
-`auto` checks `sweetbg` first, then `awww`.
+`auto` checks `sweetbg` first, then `awww`
 
 ## 3. Open the picker
 
@@ -46,17 +42,13 @@ matuwall
 
 Move with arrows or `h` `j` `k` `l`.
 
-Press `Enter` to apply. Press `Escape` to leave the wallpaper unchanged.
+Press `Enter` to apply. Press `Escape` to leave the wallpaper unchanged
 
 ## 4. Try full-screen preview
 
 ```sh
 matuwall --preview
 ```
-
-The preview is local to Matuwall. The backend is called only after `Enter`.
-
-Rapid navigation keeps the current preview visible while the newest image loads.
 
 ## Useful layouts
 
@@ -90,7 +82,7 @@ Open on one output:
 matuwall -o DP-1
 ```
 
-An unknown output is an error. Matuwall prints the available output names.
+An unknown output is an error. Matuwall prints the available output names
 
 ## Create a config
 
@@ -108,14 +100,14 @@ matuwall --print-config
 matuwall --diagnose
 ```
 
-See [[Configuration]] for every key.
+See [[Configuration]] for every key
 
 ## Temporary config
 
 Use another file once:
 
 ```sh
-matuwall --config ~/.config/matuwall/work.toml
+matuwall --config ~/.config/matuwall/test.toml
 ```
 
 Ignore all config files:
@@ -124,7 +116,7 @@ Ignore all config files:
 matuwall --no-config
 ```
 
-Other CLI options are applied afterward. The last conflicting option wins.
+Other CLI options are applied afterward. The last conflicting option wins
 
 ## Mouse support
 
@@ -135,6 +127,6 @@ Mouse input is off by default. Enable it in the config:
 mouse = true
 ```
 
-Hover selects. The wheel navigates. Left click applies.
+Hover selects. The wheel navigates. Left click applies
 
-With preview enabled, clicking outside the panel cancels.
+With preview enabled, clicking outside the panel cancels
