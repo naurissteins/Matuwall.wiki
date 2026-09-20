@@ -1,6 +1,4 @@
-# Configuration
-
-The config file is optional.
+The config file is optional!
 
 Matuwall reads:
 
@@ -14,16 +12,20 @@ If `XDG_CONFIG_HOME` is unset, it uses:
 ~/.config/matuwall/config.toml
 ```
 
-The file is read once at startup. There is no hot reload.
+The file is read once at startup. There is no hot reload!
 
-## Create a complete config
+---
+
+### Create a complete config
 
 ```sh
 mkdir -p ~/.config/matuwall
 matuwall --no-config --print-config > ~/.config/matuwall/config.toml
 ```
 
-## Small starter config
+---
+
+### Small starter config
 
 ```toml
 [general]
@@ -45,59 +47,69 @@ width = 300
 height = 169
 ```
 
-Every key is optional. Missing keys use built-in defaults.
+Every key is optional. Missing keys use built-in defaults
 
-## `[general]`
+---
 
-| Key | Default | What it does |
-| --- | --- | --- |
-| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME`. |
-| `backend` | `"awww"` | Backend: `awww`, `sweetbg`, or `auto`. |
-
-`auto` selects the first installed and running daemon. It checks `sweetbg` before `awww`.
-
-## `[window]`
+### `[general]`
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `preview` | `false` | Shows the selected image behind the panel. Nothing is applied before `Enter`. |
-| `close_on_focus_loss` | `false` | Closes when keyboard focus leaves Matuwall. |
-| `position` | `"bottom"` | Uses `center`, `left`, `right`, `top`, or `bottom`. |
-| `background` | `"#11111bff"` | Panel color in `#rrggbb` or `#rrggbbaa` format. |
-| `margin` | `34` | Padding between tiles and the panel edge. |
-| `edge_margin` | `24` | Gap between the panel and monitor edge. Ignored at `center`. |
+| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME` |
+| `backend` | `"awww"` | Backend: `awww`, `sweetbg`, or `auto` |
+
+`auto` selects the first installed and running daemon. It checks `sweetbg` before `awww`
+
+---
+
+### `[window]`
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `preview` | `false` | Shows the selected image behind the panel. Nothing is applied before `Enter` |
+| `close_on_focus_loss` | `false` | Closes when keyboard focus leaves Matuwall |
+| `position` | `"bottom"` | Uses `center`, `left`, `right`, `top`, or `bottom` |
+| `background` | `"#11111bff"` | Panel color in `#rrggbb` or `#rrggbbaa` format |
+| `margin` | `34` | Padding between tiles and the panel edge |
+| `edge_margin` | `24` | Gap between the panel and monitor edge. Ignored at `center` |
 | `radius` | `40` | Panel corner radius. |
 
-Preview images keep the output aspect ratio. Their long edge is limited to 4096 pixels to control memory use.
+Preview images keep the output aspect ratio. Their long edge is limited to 4096 pixels to control memory use
 
-## `[input]`
+---
+
+### `[input]`
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `mouse` | `false` | Enables hover selection, wheel navigation, and left-click apply. |
+| `mouse` | `false` | Enables hover selection, wheel navigation, and left-click apply |
 
 Keyboard controls always remain available.
 
-## `[animation]`
+---
+
+### `[animation]`
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `navigation_ms` | `410` | `0..1000` | Navigation transition time. `0` disables it. |
-| `zoom_percent` | `10` | `0..10` | Selected-tile growth. `0` disables it. |
+| `navigation_ms` | `410` | `0..1000` | Navigation transition time. `0` disables it |
+| `zoom_percent` | `10` | `0..10` | Selected-tile growth. `0` disables it |
 
-## `[grid]`
+---
+
+### `[grid]`
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `columns` | `5` | `1..1024` | Maximum columns. In carousel mode, maximum visible tiles. |
-| `spacing` | `16` | `0..4096` | Gap between tiles. |
-| `radius` | `20` | `0..4096` | Tile corner radius. |
-| `border_width` | `0` | `0..4096` | Border width. `0` disables borders. |
-| `shadow_width` | `12` | `0..4096` | Shadow fade width. `0` disables shadows. |
-| `ring_width` | `0` | `0..4096` | Selection ring width. `0` disables the ring. |
-| `visible_rows` | `1` | `1..1024` | Maximum rows in the regular grid. |
-| `carousel` | `true` | Boolean | Uses a centered, single-axis strip. |
-| `edge_peek` | `false` | Boolean | Lets neighboring tiles extend into the panel margin. |
+| `columns` | `5` | `1..1024` | Maximum columns. In carousel mode, maximum visible tiles |
+| `spacing` | `16` | `0..4096` | Gap between tiles |
+| `radius` | `20` | `0..4096` | Tile corner radius |
+| `border_width` | `0` | `0..4096` | Border width. `0` disables borders |
+| `shadow_width` | `12` | `0..4096` | Shadow fade width. `0` disables shadows |
+| `ring_width` | `0` | `0..4096` | Selection ring width. `0` disables the ring |
+| `visible_rows` | `1` | `1..1024` | Maximum rows in the regular grid |
+| `carousel` | `true` | Boolean | Uses a centered, single-axis strip |
+| `edge_peek` | `false` | Boolean | Lets neighboring tiles extend into the panel margin |
 
 Matuwall may show fewer columns or rows to fit the output. Tile size and spacing stay unchanged.
 
@@ -109,7 +121,9 @@ Carousel direction follows panel placement:
 - `visible_rows` is ignored
 - `Page Up` and `Page Down` are disabled
 
-## `[thumbnail]`
+---
+
+### `[thumbnail]`
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
@@ -132,7 +146,9 @@ Colors use `#rrggbb` or `#rrggbbaa`.
 
 The last two hex digits control alpha. `ff` is opaque. `00` is transparent.
 
-## `[hooks]`
+---
+
+### `[hooks]`
 
 ```toml
 [hooks]
@@ -142,33 +158,18 @@ on_apply = [
 ]
 ```
 
-`{path}` becomes the absolute wallpaper path. Up to 16 hooks are accepted.
+`{path}` becomes the absolute wallpaper path. Up to 16 hooks are accepted
 
-Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax.
+Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax
 
-## Parsing rules
+---
 
-The supported TOML subset includes:
-
-- section tables
-- double-quoted strings
-- integers
-- booleans
-- arrays of double-quoted strings
-- `#` comments outside arrays
-
-Unknown keys or sections reject the file. A syntax error reports its line and uses defaults.
-
-An explicitly selected `--config` file is stricter. It must exist and parse successfully.
-
-A known key with the wrong type or range prints a warning. That key keeps its default. Other valid keys still apply.
-
-## Check the final result
+### Print config
 
 ```sh
 matuwall --print-config
 ```
 
-This prints defaults, the loaded file, and CLI overrides as one resolved config.
+This prints defaults, the loaded file and CLI overrides as one resolved config
 
-It does not open Wayland, scan wallpapers, apply anything, or run hooks.
+It does not open Wayland, scan wallpapers, apply anything, or run hooks
