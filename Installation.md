@@ -5,7 +5,11 @@
 Install the AUR package:
 
 ```sh
-yay -S matuwall
+# prebuilt release package (recommended)
+yay -S matuwall-bin
+
+# or latest git build
+yay -S matuwall-git
 ```
 
 Then verify the setup:
@@ -17,25 +21,7 @@ matuwall --diagnose
 
 ## Build from source
 
-Matuwall needs:
-
-- A C11 compiler
-- Meson 0.60 or newer
-- Ninja
-- `pkg-config`
-- Wayland and Wayland protocols
-- xkbcommon
-- libpng
-- libjpeg-turbo
-- libwebp
-- `scdoc` for man pages only
-
-On Arch Linux:
-
-```sh
-sudo pacman -S --needed base-devel git meson ninja pkgconf \
-  wayland wayland-protocols libxkbcommon libpng libjpeg-turbo libwebp scdoc
-```
+You gonna need: A C11 compiler, Meson 0.60 or newer, Ninja, `pkg-config`, Wayland and Wayland protocols, xkbcommon, libpng, libjpeg-turbo, libwebp `scdoc` for man pages only
 
 Build and install:
 
@@ -47,7 +33,7 @@ ninja -C build
 sudo ninja -C build install
 ```
 
-Install to your home directory instead:
+Or install to your home directory instead:
 
 ```sh
 meson setup build --buildtype=release --prefix="$HOME/.local"
@@ -61,10 +47,7 @@ Make sure `~/.local/bin` is in `PATH` when using this prefix.
 
 Matuwall is a picker. It does not set the wallpaper by itself.
 
-Install and start one supported daemon:
-
-- `awww` — the default backend
-- `sweetbg`
+Install and start one supported daemon: [`awww`](https://codeberg.org/LGFae/awww) (awww is default) or [`sweetbg`](https://github.com/sweetwm/sweetbg)
 
 Use `backend = "auto"` if you want Matuwall to pick the first running daemon.
 
