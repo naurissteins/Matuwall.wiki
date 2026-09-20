@@ -1,0 +1,128 @@
+# CLI Reference
+
+```text
+matuwall [options]
+```
+
+CLI overrides last for one run. They never edit the config file.
+
+Options are processed from left to right. The last conflicting option wins.
+
+## General
+
+| Option | What it does |
+| --- | --- |
+| `-h`, `--help` | Shows help and exits. |
+| `-V`, `--version` | Shows the version and exits. |
+| `--config PATH` | Loads another config file. `~` expands. Relative paths use the current directory. |
+| `--no-config` | Starts from built-in defaults. |
+| `--print-config` | Prints the resolved TOML config and exits. |
+| `-d`, `--directory DIR` | Uses another wallpaper directory. |
+| `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, or `auto`. |
+| `-o`, `--output NAME` | Opens on one Wayland output, such as `DP-1`. |
+
+An explicit `--config` file must exist and parse successfully.
+
+`--output` is runtime-only. It is not included in `--print-config`.
+
+## Window
+
+| Option | What it does |
+| --- | --- |
+| `-p`, `--position POS` | Uses `center`, `left`, `right`, `top`, or `bottom`. |
+| `--preview` | Enables the full-screen preview. |
+| `--no-preview` | Disables the full-screen preview. |
+| `--close-on-focus-loss` | Closes when keyboard focus leaves. |
+| `--no-close-on-focus-loss` | Stays open when keyboard focus leaves. |
+| `--background COLOR` | Sets the panel color. |
+| `-m`, `--margin N` | Sets panel padding to `0..4096`. |
+| `--edge-margin N` | Sets the monitor edge gap to `0..4096`. |
+| `--panel-radius N` | Sets the panel radius to `0..4096`. |
+
+Quote colors because `#` starts a shell comment:
+
+```sh
+matuwall --background '#181825cc'
+```
+
+## Layout and thumbnails
+
+| Option | What it does |
+| --- | --- |
+| `--carousel` | Enables the centered carousel. |
+| `--no-carousel` | Uses the regular grid. |
+| `-c`, `--columns N` | Sets maximum columns or carousel tiles to `1..1024`. |
+| `-r`, `--rows N` | Sets maximum visible rows to `1..1024`. |
+| `-s`, `--spacing N` | Sets tile spacing to `0..4096`. |
+| `--radius N` | Sets the tile radius to `0..4096`. |
+| `-w`, `--width N` | Sets thumbnail width to `1..16384`. |
+| `--height N` | Sets thumbnail height to `1..16384`. |
+
+The grid may use fewer columns or rows to fit the output.
+
+## Tile style
+
+| Option | What it does |
+| --- | --- |
+| `--tile COLOR` | Sets the placeholder color. |
+| `--border COLOR` | Sets the thumbnail border color. |
+| `--border-width N` | Sets border width to `0..4096`. `0` disables it. |
+| `--shadow COLOR` | Sets the thumbnail shadow color. |
+| `--shadow-width N` | Sets shadow width to `0..4096`. `0` disables it. |
+| `--ring COLOR` | Sets the selection ring color. |
+| `--ring-width N` | Sets ring width to `0..4096`. `0` disables it. |
+| `--spinner COLOR` | Sets the loading-dot color. |
+
+Every color accepts `#rrggbb` or `#rrggbbaa`.
+
+## Hooks
+
+| Option | What it does |
+| --- | --- |
+| `--hook COMMAND` | Replaces or appends a hook for this run. |
+| `--no-hooks` | Clears the hook list at this point. |
+
+The first `--hook` replaces configured hooks. Later `--hook` options append.
+
+```sh
+matuwall \
+  --hook 'matugen image {path}' \
+  --hook 'wal -i {path} -n'
+```
+
+Up to 16 non-empty commands are accepted. Each template can be at most 511 bytes before `{path}` expansion.
+
+See [[Backends and Hooks]] for execution rules.
+
+## Maintenance
+
+| Option | What it does |
+| --- | --- |
+| `--diagnose` | Checks config, paths, Wayland, backends, hooks, state, and cache. |
+| `--clear-cache` | Deletes cached thumbnails and exits. Wallpapers and config stay untouched. |
+
+`--diagnose` returns `1` for a blocking error. Warnings still return `0`.
+
+Invalid CLI usage returns `2`.
+
+## Examples
+
+Use a clean temporary setup:
+
+```sh
+matuwall --no-config -d ~/Pictures/Wallpapers -b awww
+```
+
+Use a work profile and override its output:
+
+```sh
+matuwall --config ~/.config/matuwall/work.toml -o HDMI-A-1
+```
+
+Write a complete config from the current result:
+
+```sh
+matuwall --no-config --preview --print-config > preview.toml
+```
+
+The output is valid TOML. Runtime-only `--output` is excluded.
