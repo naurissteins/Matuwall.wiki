@@ -1,5 +1,3 @@
-# Quick Start
-
 ### 1. Add wallpapers
 
 The default directory is:
