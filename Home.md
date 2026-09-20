@@ -29,31 +29,21 @@ Then run:
 matuwall
 ```
 
-Use the arrow keys to move. Press `Enter` to apply. Press `Escape` to cancel.
-
 See [[Installation]] if you build from source. See [[Quick Start]] for the first setup.
 
-## Controls
-
-| Key | Action |
-| --- | --- |
-| Arrows or `h` `j` `k` `l` | Move |
-| `Page Up` / `Page Down` | Move one page |
-| `Home` or `g` | First wallpaper |
-| `End` or `G` | Last wallpaper |
-| `Enter` | Apply and exit |
-| `Escape` | Cancel and exit |
-
-Carousel mode uses one axis. Top, bottom, and center positions use Left/Right. Left and right positions use Up/Down.
-
-## Common commands
+## Examples
 
 ```kdl
-matuwall --preview                    // full-screen preview
-matuwall -d ~/Pictures/Photography    // another directory
-matuwall -o DP-1                      // a specific output
-matuwall --no-carousel -c 4 -r 2      // a regular 4x2 grid
-matuwall --diagnose                   // check the setup
+# Preview with carousel, bottom position
+matuwall -d ~/Pictures/Wallpapers --preview --carousel -b auto -c 5 -w 280 --height 150 -p bottom --background "#181825cc"    
+
+# Preview with carousel, left position
+matuwall -d ~/Pictures/Wallpapers --preview --carousel -b auto -c 3 -w 480 --height 250 -p left  --background "#181825cc"  
+
+# Preview with no carousel, center position
+matuwall -d ~/Pictures/Wallpapers --preview --no-carousel -b auto -c 3 -r 5 -w 280 --height 150 -p center  --background "#181825cc"
 ```
+
+Use the arrow keys to move. Press `Enter` to apply. Press `Escape` to cancel.
 
 Command-line changes apply to one run. They never edit the config file
