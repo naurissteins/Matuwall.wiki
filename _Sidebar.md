@@ -7,7 +7,6 @@
 - [[CLI Reference]]
 - [[Backends and Hooks]]
 - [[Troubleshooting]]
-- [[Development]]
 
 ---
 
