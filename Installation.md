@@ -45,29 +45,14 @@ Make sure `~/.local/bin` is in `PATH` when using this prefix.
 
 ## Wallpaper daemon
 
-Matuwall is a picker. It does not set the wallpaper by itself.
+> [!NOTE]
+> Please keep in mind, Matuwall is just a picker. You need a running `awww` or `sweetbg` wallpaper daemon to apply a wallpaper
 
 Install and start one supported daemon: [`awww`](https://codeberg.org/LGFae/awww) (awww is default) or [`sweetbg`](https://github.com/sweetwm/sweetbg)
 
 Use `backend = "auto"` if you want Matuwall to pick the first running daemon.
 
 See [[Backends and Hooks]] for details.
-
-## Add a compositor shortcut
-
-Sway:
-
-```text
-bindsym $mod+w exec matuwall
-```
-
-Hyprland:
-
-```text
-bind = SUPER, W, exec, matuwall
-```
-
-Reload the compositor config after adding the binding.
 
 ## Check the install
 
