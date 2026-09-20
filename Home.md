@@ -3,14 +3,18 @@
 Matuwall is a fast and lightweight wallpaper picker for Wayland. Supports JPEG, PNG, and WebP images. Thumbnails load in the background and are cached on disk. Video wallpapers are not supported yet. 
 
 > [!NOTE]
-> Matuwall is Wayland-only. It needs a running `awww` or `sweetbg` wallpaper daemon to apply a wallpaper.
+> Matuwall is Wayland only (xorg not supported). Matuwall needs a running `awww` or `sweetbg` wallpaper daemon to apply a wallpaper
 
-## Start in one minute
+## Install
 
 Install from the AUR:
 
 ```sh
-yay -S matuwall
+# prebuilt release package (recommended)
+yay -S matuwall-bin
+
+# or latest git build
+yay -S matuwall-git
 ```
 
 Put wallpapers in the default directory:
