@@ -48,38 +48,12 @@ Carousel mode uses one axis. Top, bottom, and center positions use Left/Right. L
 
 ## Common commands
 
-```sh
-matuwall --preview                    # full-screen preview
-matuwall -d ~/Pictures/Photography   # another directory
-matuwall -o DP-1                     # a specific output
-matuwall --no-carousel -c 4 -r 2     # a regular 4x2 grid
-matuwall --diagnose                  # check the setup
+```kdl
+matuwall --preview                    // full-screen preview
+matuwall -d ~/Pictures/Photography    // another directory
+matuwall -o DP-1                      // a specific output
+matuwall --no-carousel -c 4 -r 2      // a regular 4x2 grid
+matuwall --diagnose                   // check the setup
 ```
 
-Command-line changes apply to one run. They never edit the config file.
-
-## Where to go next
-
-| Page | Use it for |
-| --- | --- |
-| [[Installation]] | AUR and source installs |
-| [[Quick Start]] | First launch and useful recipes |
-| [[Configuration]] | Every config section and key |
-| [[CLI Reference]] | Every command-line flag |
-| [[Backends and Hooks]] | `awww`, `sweetbg`, Matugen, and Pywal |
-| [[Troubleshooting]] | Diagnostics, logs, cache, and common problems |
-| [[Development]] | Architecture, build checks, and design choices |
-
-## Main features
-
-- Opens before image decoding starts
-- Loads thumbnails asynchronously
-- Uses a fast raw thumbnail cache
-- Offers an optional full-screen preview
-- Supports regular grid and carousel layouts
-- Handles fractional scaling and multiple outputs
-- Works fully from the keyboard
-- Offers optional mouse controls
-- Runs post-apply hooks without a shell
-
-Only one picker opens per Wayland display. A new launch cleanly replaces the existing picker.
+Command-line changes apply to one run. They never edit the config file
