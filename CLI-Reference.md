@@ -12,14 +12,14 @@ Options are processed from left to right. The last conflicting option wins
 
 | Option | What it does |
 | --- | --- |
-| `-h`, `--help` | Shows help and exits |
-| `-V`, `--version` | Shows the version and exits |
+| `-h`, `--help` | Shows help |
+| `-V`, `--version` | Shows the version |
 | `--config PATH` | Loads another config file `~` expands. Relative paths use the current directory |
 | `--no-config` | Starts from built-in defaults |
 | `--print-config` | Prints the resolved TOML config and exits |
 | `-d`, `--directory DIR` | Uses another wallpaper directory |
-| `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, or `auto` |
-| `-o`, `--output NAME` | Opens on one Wayland output, such as `DP-1` |
+| `-b`, `--backend NAME` | Uses `awww`, `sweetbg` or `auto` |
+| `-o`, `--output NAME` | Opens on one monitor, such as `DP-1` |
 
 An explicit `--config` file must exist and parse successfully
 
