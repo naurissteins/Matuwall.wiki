@@ -1,6 +1,6 @@
 # Quick Start
 
-## 1. Add wallpapers
+### 1. Add wallpapers
 
 The default directory is:
 
@@ -16,7 +16,9 @@ Use another directory for one run:
 matuwall -d ~/Pictures/Photography
 ```
 
-## 2. Choose a backend
+---
+
+### 2. Choose a backend
 
 The default backend is `awww`
 
@@ -34,7 +36,9 @@ matuwall -b auto
 
 `auto` checks `sweetbg` first, then `awww`
 
-## 3. Open the picker
+---
+
+### 3. Open the picker
 
 ```sh
 matuwall
@@ -44,13 +48,17 @@ Move with arrows or `h` `j` `k` `l`.
 
 Press `Enter` to apply. Press `Escape` to leave the wallpaper unchanged
 
-## 4. Try full-screen preview
+---
+
+### 4. Try full-screen preview
 
 ```sh
 matuwall --preview
 ```
 
-## Useful layouts
+---
+
+### Useful layouts
 
 Regular grid:
 
@@ -102,7 +110,9 @@ matuwall --diagnose
 
 See [[Configuration]] for every key
 
-## Temporary config
+---
+
+### Temporary config
 
 Use another file once:
 
@@ -118,7 +128,9 @@ matuwall --no-config
 
 Other CLI options are applied afterward. The last conflicting option wins
 
-## Mouse support
+---
+
+### Mouse support
 
 Mouse input is off by default. Enable it in the config:
 
