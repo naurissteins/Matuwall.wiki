@@ -1,5 +1,3 @@
-# Backends and Hooks
-
 ## Backends
 
 Matuwall sends the selected path to a wallpaper daemon after you press `Enter`.
