@@ -1,6 +1,6 @@
 ## Backends
 
-Matuwall sends the selected path to a wallpaper daemon after you press `Enter`.
+Matuwall sends the selected path to a wallpaper daemon after you press `Enter`
 
 | Value | Command used |
 | --- | --- |
@@ -8,7 +8,7 @@ Matuwall sends the selected path to a wallpaper daemon after you press `Enter`.
 | `sweetbg` | `sweetbg img <path>` |
 | `auto` | First running backend: `sweetbg`, then `awww` |
 
-The default is `awww`.
+The default is `awww`
 
 Set it in the config:
 
@@ -27,12 +27,12 @@ matuwall -b sweetbg
 
 `auto` checks two things:
 
-1. The backend client is in `PATH`.
-2. The daemon socket exists.
+1. The backend client is in `PATH`
+2. The daemon socket exists
 
-Installed but stopped daemons are skipped.
+Installed but stopped daemons are skipped
 
-An explicit backend is not probed. Matuwall tries exactly what you requested.
+An explicit backend is not probed. Matuwall tries exactly what you requested
 
 > [!NOTE]
 > `auto` probes only the default `awww` namespace. If you use `awww-daemon --namespace NAME`, select `awww` explicitly.
