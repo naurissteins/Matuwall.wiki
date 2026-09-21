@@ -6,7 +6,6 @@
 - [[Configuration]]
 - [[CLI Reference]]
 - [[Backends and Hooks]]
-- [[Troubleshooting]]
 
 ---
 
