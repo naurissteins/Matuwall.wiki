@@ -1,5 +1,3 @@
-# CLI Reference
-
 ```text
 matuwall [options]
 ```
@@ -93,7 +91,7 @@ Use one option per argument. A flag and its value are two options. The list goes
 
 Up to 32 non-empty arguments are accepted, 255 bytes each
 
-See [[Backends and Hooks]] for placement rules
+See [[Backends]] for placement rules
 
 ## Hooks
 
@@ -112,7 +110,7 @@ matuwall \
 
 Up to 16 non-empty commands are accepted. Each template can be at most 511 bytes before `{path}` expansion
 
-See [[Backends and Hooks]] for execution rules
+See [[Hooks]] for execution rules
 
 ## Maintenance
 
@@ -145,4 +143,4 @@ Write a complete config from the current result:
 matuwall --no-config --preview --print-config > preview.toml
 ```
 
-The output is valid TOML. Runtime-only `--output` is excluded.
+The output is valid TOML. Runtime-only `--output` is excluded
