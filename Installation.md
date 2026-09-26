@@ -1,5 +1,3 @@
-# Installation
-
 ## Arch Linux
 
 Install the AUR package:
