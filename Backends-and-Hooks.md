@@ -54,6 +54,24 @@ sweetbg changes are temporary by default. Add `--persist` to keep the wallpaper 
 
 Limits: 32 arguments, 255 bytes each. Empty items are skipped with a warning.
 
+### Flags for one run
+
+Give one `--backend-arg` per argument:
+
+```sh
+matuwall -b awww --backend-arg --transition-type --backend-arg grow
+```
+
+The first `--backend-arg` replaces the configured args. Later ones append.
+
+The list goes to whichever backend runs, including one picked by `auto`.
+
+Drop the configured flags once:
+
+```sh
+matuwall --no-backend-args
+```
+
 ## How `auto` works
 
 `auto` checks two things:

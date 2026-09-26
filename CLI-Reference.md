@@ -76,6 +76,25 @@ The grid may use fewer columns or rows to fit the output
 
 Every color accepts `#rrggbb` or `#rrggbbaa`
 
+## Backend flags
+
+| Option | What it does |
+| --- | --- |
+| `--backend-arg ARG` | Replaces or appends a backend flag for this run |
+| `--no-backend-args` | Clears the backend flag list at this point |
+
+The first `--backend-arg` replaces the configured `args`. Later ones append
+
+```sh
+matuwall -b sweetbg --backend-arg --persist
+```
+
+Use one option per argument. A flag and its value are two options. The list goes to whichever backend runs
+
+Up to 32 non-empty arguments are accepted, 255 bytes each
+
+See [[Backends and Hooks]] for placement rules
+
 ## Hooks
 
 | Option | What it does |
