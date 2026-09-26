@@ -73,7 +73,7 @@ Every key is optional. Missing keys use built-in defaults
 args = ["--persist"]
 ```
 
-One argument per item. No shell is used. See [[Backends and Hooks]]
+One argument per item. No shell is used. See [[Backends]]
 
 ---
 
@@ -199,7 +199,7 @@ on_apply = [
 
 `{path}` becomes the absolute wallpaper path, with symlinks resolved. Up to 16 hooks are accepted
 
-Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax
+Hooks do not use a shell. See [[Hooks]] before adding shell syntax
 
 ---
 
