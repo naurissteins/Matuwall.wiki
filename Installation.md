@@ -1,7 +1,6 @@
 ## Arch Linux
 
 ```sh
-# prebuilt release package
 yay -S matuwall-bin
 ```
 
