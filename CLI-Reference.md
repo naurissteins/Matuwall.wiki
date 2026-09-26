@@ -23,6 +23,8 @@ An explicit `--config` file must exist and parse successfully
 
 `--output` is runtime-only. It is not included in `--print-config`
 
+***
+
 ## Window
 
 | Option | What it does |
@@ -43,6 +45,8 @@ Quote colors because `#` starts a shell comment:
 matuwall --background '#181825cc'
 ```
 
+***
+
 ## Layout and thumbnails
 
 | Option | What it does |
@@ -59,6 +63,8 @@ matuwall --background '#181825cc'
 
 The grid may use fewer columns or rows to fit the output
 
+***
+
 ## Tile style
 
 | Option | What it does |
@@ -73,6 +79,8 @@ The grid may use fewer columns or rows to fit the output
 | `--spinner COLOR` | Sets the loading-dot color |
 
 Every color accepts `#rrggbb` or `#rrggbbaa`
+
+***
 
 ## Backend flags
 
@@ -93,6 +101,8 @@ Up to 32 non-empty arguments are accepted, 255 bytes each
 
 See [[Backends]] for placement rules
 
+***
+
 ## Hooks
 
 | Option | What it does |
@@ -112,6 +122,8 @@ Up to 16 non-empty commands are accepted. Each template can be at most 511 bytes
 
 See [[Hooks]] for execution rules
 
+***
+
 ## Maintenance
 
 | Option | What it does |
@@ -122,6 +134,8 @@ See [[Hooks]] for execution rules
 `--diagnose` returns `1` for a blocking error. Warnings still return `0`
 
 Invalid CLI usage returns `2`
+
+***
 
 ## Examples
 
