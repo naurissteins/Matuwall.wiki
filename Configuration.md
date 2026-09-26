@@ -55,10 +55,25 @@ Every key is optional. Missing keys use built-in defaults
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME` |
+| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME`. A relative path uses the current directory and is made absolute at startup |
 | `backend` | `"awww"` | Backend: `awww`, `sweetbg`, or `auto` |
 
 `auto` selects the first installed and running daemon. It checks `sweetbg` before `awww`
+
+---
+
+### `[backend.sweetbg]` and `[backend.awww]`
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `args` | `[]` | Extra flags for that backend's `img` command, placed before the path |
+
+```toml
+[backend.sweetbg]
+args = ["--persist"]
+```
+
+One argument per item. No shell is used. See [[Backends and Hooks]]
 
 ---
 
@@ -109,9 +124,11 @@ Keyboard controls always remain available.
 | `ring_width` | `0` | `0..4096` | Selection ring width. `0` disables the ring |
 | `visible_rows` | `1` | `1..1024` | Maximum rows in the regular grid |
 | `carousel` | `true` | Boolean | Uses a centered, single-axis strip |
-| `edge_peek` | `false` | Boolean | Lets neighboring tiles extend into the panel margin |
+| `edge` | `"auto"` | `auto`, `clip`, `peek`, `fade` | What tiles do at the panel edges |
 
 Matuwall may show fewer columns or rows to fit the output. Tile size and spacing stay unchanged.
+
+The panel never grows past the output. A tile larger than the output is clipped at the panel edge.
 
 Carousel direction follows panel placement:
 
@@ -120,6 +137,28 @@ Carousel direction follows panel placement:
 - navigation wraps at both ends
 - `visible_rows` is ignored
 - `Page Up` and `Page Down` are disabled
+
+Carousel edges follow `edge`:
+
+- `clip` cuts tiles at the panel margin
+- `peek` lets tiles extend into the margin
+- `fade` shrinks and fades tiles as they leave or enter
+- `auto` picks `fade` when `background` is fully transparent, else `clip`
+
+With `fade`, a leaving tile stays at the margin and sinks behind the strip. An
+entering tile grows out from behind its neighbor. Nothing is cut off, so it
+suits a transparent `background`. That is why `auto` picks it there. A clip
+line on an invisible panel makes tiles look like they vanish into nothing.
+
+`auto` checks only the alpha. `#11111b00` fades. `#11111b01` clips. A
+`--background` override counts. With an even `columns`, the half-visible end
+tiles rest partly faded.
+
+The regular grid treats `fade` as `clip`.
+
+`edge` replaces the old `edge_peek` boolean. `edge_peek` still works for now,
+with a warning. `true` means `edge = "peek"`, and `false` keeps the default. An
+`edge` key always wins over it. Rename it before the alias is removed.
 
 ---
 
@@ -158,7 +197,7 @@ on_apply = [
 ]
 ```
 
-`{path}` becomes the absolute wallpaper path. Up to 16 hooks are accepted
+`{path}` becomes the absolute wallpaper path, with symlinks resolved. Up to 16 hooks are accepted
 
 Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax
 

@@ -51,6 +51,7 @@ matuwall --background '#181825cc'
 | --- | --- |
 | `--carousel` | Enables the centered carousel |
 | `--no-carousel` | Uses the regular grid |
+| `--edge EDGE` | Uses `auto`, `clip`, `peek`, or `fade` carousel edges |
 | `-c`, `--columns N` | Sets maximum columns or carousel tiles to `1..1024` |
 | `-r`, `--rows N` | Sets maximum visible rows to `1..1024` |
 | `-s`, `--spacing N` | Sets tile spacing to `0..4096` |

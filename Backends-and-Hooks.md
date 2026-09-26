@@ -23,6 +23,37 @@ Or change it for one run:
 matuwall -b sweetbg
 ```
 
+## Backend flags
+
+Add flags to the backend command with `args`:
+
+```toml
+[backend.sweetbg]
+args = ["--persist"]
+
+[backend.awww]
+args = ["--transition-type", "grow", "--transition-duration", "1.5"]
+```
+
+Each item is one argument. Put a flag and its value in separate items.
+
+The flags go after `img` and before the path:
+
+| Backend | Command used |
+| --- | --- |
+| `sweetbg` | `sweetbg img --persist <path>` |
+| `awww` | `awww img --transition-type grow --transition-duration 1.5 -- <path>` |
+
+Only the selected backend's args are used. With `auto`, each backend keeps its own flags.
+
+Use flags only. Do not add `--` or a path.
+
+Matuwall does not check the flags. An unknown flag makes the daemon fail. Matuwall then reports the error and exits non-zero.
+
+sweetbg changes are temporary by default. Add `--persist` to keep the wallpaper after a restart.
+
+Limits: 32 arguments, 255 bytes each. Empty items are skipped with a warning.
+
 ## How `auto` works
 
 `auto` checks two things:
@@ -41,6 +72,8 @@ Backend failures are printed. Matuwall exits non-zero and does not report succes
 
 Wallpaper paths are passed as arguments. They are never inserted into a shell command.
 
+Before applying, Matuwall resolves the selected path. The backend gets the absolute path, with symlinks resolved. A symlink may point outside the wallpaper directory. A dangling link or a link to a directory fails the apply with an error.
+
 ## Hooks
 
 Hooks run after a successful wallpaper change.
@@ -55,7 +88,7 @@ on_apply = [
 ]
 ```
 
-`{path}` becomes the absolute wallpaper path.
+`{path}` becomes the same resolved path the backend gets.
 
 Hooks start in the background. Matuwall does not wait for them.
 
