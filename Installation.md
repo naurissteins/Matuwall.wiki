@@ -6,14 +6,14 @@ yay -S matuwall-bin
 
 Then verify the setup:
 
-```sh
+```kdl
 matuwall --version
 matuwall --diagnose
 ```
 
 ## Build from source
 
-You gonna need: A C11 compiler, Meson 0.60 or newer, Ninja, `pkg-config`, Wayland and Wayland protocols, xkbcommon, libpng, libjpeg-turbo, libwebp `scdoc` for man pages only
+Make sure you have: A C11 compiler, Meson 0.60 or newer, Ninja, `pkg-config`, `xkbcommon`, `libpng`, `libjpeg-turbo`, `libwebp`, `scdoc` (man pages only)
 
 Build and install:
 
@@ -44,7 +44,7 @@ Install and start one supported daemon: [`awww`](https://codeberg.org/LGFae/awww
 
 Use `backend = "auto"` if you want Matuwall to pick the first running daemon.
 
-See [[Backends and Hooks]] for details.
+See [[Backends]] for details
 
 ## Check the install
 
@@ -54,4 +54,4 @@ matuwall --diagnose
 
 `ERROR` means normal use is blocked. `WARN` is non-blocking.
 
-Next: [[Quick Start]].
+Next: [[Quick Start]]
