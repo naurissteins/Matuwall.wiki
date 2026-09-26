@@ -1,6 +1,6 @@
 ## Arch Linux
 
-```sh
+```kdl
 yay -S matuwall-bin
 ```
 
