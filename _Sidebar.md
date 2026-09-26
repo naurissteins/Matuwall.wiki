@@ -5,7 +5,7 @@
 - [[Quick Start]]
 - [[Configuration]]
 - [[CLI Reference]]
-- [[Backends and Hooks]]
+- [[Backends]]
 
 ---
 
