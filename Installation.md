@@ -1,13 +1,8 @@
 ## Arch Linux
 
-Install the AUR package:
-
 ```sh
-# prebuilt release package (recommended)
+# prebuilt release package
 yay -S matuwall-bin
-
-# or latest git build
-yay -S matuwall-git
 ```
 
 Then verify the setup:
