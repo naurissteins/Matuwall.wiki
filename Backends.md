@@ -52,7 +52,7 @@ sweetbg changes are temporary by default. Add `--persist` to keep the wallpaper 
 
 Limits: 32 arguments, 255 bytes each. Empty items are skipped with a warning.
 
-### Flags for one run
+### Flags
 
 Give one `--backend-arg` per argument:
 
