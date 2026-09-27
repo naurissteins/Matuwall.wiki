@@ -91,10 +91,11 @@ One argument per item. No shell is used. See [[Backends]]
 
 Preview images keep the output aspect ratio. Their long edge is limited to 4096 pixels to control memory use
 
-The preview is a separate layer surface. Its namespace is `matuwall-preview`, and the panel's is `matuwall`. Compositor layer rules can treat them differently. In Sweets, this keeps the panel's open animation and shows the preview at once:
+The preview is a separate layer surface. Its namespace is `matuwall-preview` and the panel's is `matuwall`
 
 ```lua
-sweets.layer_rule({ namespace = "matuwall-preview", animation = false })
+...layer_rule({ namespace = "matuwall-preview", ...})
+...layer_rule({ namespace = "matuwall", ...})
 ```
 
 ---
@@ -205,7 +206,7 @@ on_apply = [
 
 `{path}` becomes the absolute wallpaper path, with symlinks resolved. Up to 16 hooks are accepted
 
-Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax
+Hooks do not use a shell. See [[Hooks]] before adding shell syntax
 
 ---
 
