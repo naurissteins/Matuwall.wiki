@@ -137,13 +137,9 @@ Matuwall may show fewer columns or rows to fit the output. Tile size and spacing
 
 The panel never grows past the output. A tile larger than the output is clipped at the panel edge.
 
-Carousel direction follows panel placement:
+***
 
-- `top`, `bottom`, and `center` use a horizontal strip
-- `left` and `right` use a vertical strip
-- navigation wraps at both ends
-- `visible_rows` is ignored
-- `Page Up` and `Page Down` are disabled
+Carousel direction follows panel placement: `top`, `bottom` and `center` use a horizontal strip, `left` and `right` use a vertical strip. Navigation wraps at both ends. `visible_rows` is ignored and `Page Up` and `Page Down` are disabled
 
 Carousel edges follow `edge`:
 
@@ -160,12 +156,6 @@ line on an invisible panel makes tiles look like they vanish into nothing.
 `auto` checks only the alpha. `#11111b00` fades. `#11111b01` clips. A
 `--background` override counts. With an even `columns`, the half-visible end
 tiles rest partly faded.
-
-The regular grid treats `fade` as `clip`.
-
-`edge` replaces the old `edge_peek` boolean. `edge_peek` still works for now,
-with a warning. `true` means `edge = "peek"`, and `false` keeps the default. An
-`edge` key always wins over it. Rename it before the alias is removed.
 
 ---
 
