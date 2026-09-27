@@ -73,7 +73,7 @@ Every key is optional. Missing keys use built-in defaults
 args = ["--persist"]
 ```
 
-One argument per item. No shell is used. See [[Backends]]
+One argument per item. No shell is used. See [[Backends and Hooks]]
 
 ---
 
@@ -90,6 +90,12 @@ One argument per item. No shell is used. See [[Backends]]
 | `radius` | `40` | Panel corner radius. |
 
 Preview images keep the output aspect ratio. Their long edge is limited to 4096 pixels to control memory use
+
+The preview is a separate layer surface. Its namespace is `matuwall-preview`, and the panel's is `matuwall`. Compositor layer rules can treat them differently. In Sweets, this keeps the panel's open animation and shows the preview at once:
+
+```lua
+sweets.layer_rule({ namespace = "matuwall-preview", animation = false })
+```
 
 ---
 
@@ -199,7 +205,7 @@ on_apply = [
 
 `{path}` becomes the absolute wallpaper path, with symlinks resolved. Up to 16 hooks are accepted
 
-Hooks do not use a shell. See [[Hooks]] before adding shell syntax
+Hooks do not use a shell. See [[Backends and Hooks]] before adding shell syntax
 
 ---
 
