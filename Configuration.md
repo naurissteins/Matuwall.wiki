@@ -73,7 +73,7 @@ Every key is optional. Missing keys use built-in defaults
 args = ["--persist"]
 ```
 
-One argument per item. No shell is used. See [[Backends and Hooks]]
+One argument per item. No shell is used. See [[Backends]]
 
 ---
 
