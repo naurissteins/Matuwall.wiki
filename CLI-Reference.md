@@ -82,6 +82,15 @@ Every color accepts `#rrggbb` or `#rrggbbaa`
 
 ***
 
+## Animation
+
+| Option | What it does |
+| --- | --- |
+| `--navigation-ms N` | Sets navigation time to `0..1000` ms. `0` disables it |
+| `--zoom-percent N` | Sets selected-tile growth to `0..10`. `0` disables it |
+
+***
+
 ## Backend flags
 
 | Option | What it does |
