@@ -45,6 +45,12 @@ Quote colors because `#` starts a shell comment:
 matuwall --background '#181825cc'
 ```
 
+Use `none` to drop the panel and keep only the tiles:
+
+```sh
+matuwall --background none
+```
+
 ***
 
 ## Layout and thumbnails
@@ -78,7 +84,7 @@ The grid may use fewer columns or rows to fit the output
 | `--ring-width N` | Sets ring width to `0..4096`. `0` disables it |
 | `--spinner COLOR` | Sets the loading-dot color |
 
-Every color accepts `#rrggbb` or `#rrggbbaa`
+Every color accepts `#rrggbb`, `#rrggbbaa`, or `none`
 
 ***
 

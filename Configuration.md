@@ -84,7 +84,7 @@ One argument per item. No shell is used. See [[Backends]]
 | `preview` | `false` | Shows the selected image behind the panel. Nothing is applied before `Enter` |
 | `close_on_focus_loss` | `false` | Closes when keyboard focus leaves Matuwall |
 | `position` | `"bottom"` | Uses `center`, `left`, `right`, `top`, or `bottom` |
-| `background` | `"#11111bff"` | Panel color in `#rrggbb` or `#rrggbbaa` format |
+| `background` | `"#11111bff"` | Panel color in `#rrggbb` or `#rrggbbaa` format. `"none"` draws no panel |
 | `margin` | `34` | Padding between tiles and the panel edge |
 | `edge_margin` | `24` | Gap between the panel and monitor edge. Ignored at `center` |
 | `radius` | `40` | Panel corner radius. |
@@ -146,14 +146,14 @@ Carousel edges follow `edge`:
 - `clip` cuts tiles at the panel margin
 - `peek` lets tiles extend into the margin
 - `fade` shrinks and fades tiles as they leave or enter
-- `auto` picks `fade` when `background` is fully transparent, else `clip`
+- `auto` picks `fade` when `background` is `none` or fully transparent, else `clip`
 
 With `fade`, a leaving tile stays at the margin and sinks behind the strip. An
 entering tile grows out from behind its neighbor. Nothing is cut off, so it
 suits a transparent `background`. That is why `auto` picks it there. A clip
 line on an invisible panel makes tiles look like they vanish into nothing.
 
-`auto` checks only the alpha. `#11111b00` fades. `#11111b01` clips. A
+`auto` checks only the alpha. `none` and `#11111b00` fade. `#11111b01` clips. A
 `--background` override counts. With an even `columns`, the half-visible end
 tiles rest partly faded.
 
@@ -170,7 +170,7 @@ Changing either size creates new cache entries. Old entries are harmless.
 
 ## `[colors]`
 
-Colors use `#rrggbb` or `#rrggbbaa`.
+Colors use `#rrggbb`, `#rrggbbaa`, or `none`.
 
 | Key | Default | What it colors |
 | --- | --- | --- |
@@ -181,6 +181,7 @@ Colors use `#rrggbb` or `#rrggbbaa`.
 | `spinner` | `"#cdd0e6ff"` | Loading dot |
 
 The last two hex digits control alpha. `ff` is opaque. `00` is transparent.
+`none` is the readable form of `00`. `--print-config` prints it that way.
 
 ---
 
