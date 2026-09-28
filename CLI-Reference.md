@@ -16,7 +16,7 @@ Options are processed from left to right. The last conflicting option wins
 | `--no-config` | Starts from built-in defaults |
 | `--print-config` | Prints the resolved TOML config and exits |
 | `-d`, `--directory DIR` | Uses another wallpaper directory |
-| `-b`, `--backend NAME` | Uses `awww`, `sweetbg` or `auto` |
+| `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, `plasma`, `command` or `auto` |
 | `-o`, `--output NAME` | Opens on one monitor, such as `DP-1` |
 
 An explicit `--config` file must exist and parse successfully
@@ -103,6 +103,7 @@ Every color accepts `#rrggbb`, `#rrggbbaa`, or `none`
 | --- | --- |
 | `--backend-arg ARG` | Replaces or appends a backend flag for this run |
 | `--no-backend-args` | Clears the backend flag list at this point |
+| `--backend-command CMD` | Uses the `command` backend with `CMD` for this run. `CMD` must contain `{path}` |
 
 The first `--backend-arg` replaces the configured `args`. Later ones append
 
@@ -110,11 +111,17 @@ The first `--backend-arg` replaces the configured `args`. Later ones append
 matuwall -b sweetbg --backend-arg --persist
 ```
 
-Use one option per argument. A flag and its value are two options. The list goes to whichever backend runs
+Use one option per argument. A flag and its value are two options. The list goes to whichever backend runs, except `command`
 
 Up to 32 non-empty arguments are accepted, 255 bytes each
 
 See [[Backends]] for placement rules
+
+`--backend-command` selects `command` unless `-b` names another backend. Quote the whole command:
+
+```sh
+matuwall --backend-command "/home/you/.local/bin/set-swaybg {path}"
+```
 
 ***
 

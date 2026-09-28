@@ -4,7 +4,9 @@ Matuwall sends the selected path to a wallpaper daemon after you press `Enter`
 | --- | --- |
 | `awww` | `awww img -- <path>` |
 | `sweetbg` | `sweetbg img <path>` |
-| `auto` | First running backend: `sweetbg`, then `awww` |
+| `plasma` | `plasma-apply-wallpaperimage <path>` |
+| `command` | Your own command from `[backend.command]` |
+| `auto` | First running backend: `plasma`, `sweetbg`, then `awww` |
 
 The default is `awww`
 
@@ -35,12 +37,13 @@ args = ["--transition-type", "grow", "--transition-duration", "1.5"]
 
 Each item is one argument. Put a flag and its value in separate items.
 
-The flags go after `img` and before the path:
+The flags go before the path. For `awww` and `sweetbg`, they go after `img`:
 
 | Backend | Command used |
 | --- | --- |
 | `sweetbg` | `sweetbg img --persist <path>` |
 | `awww` | `awww img --transition-type grow --transition-duration 1.5 -- <path>` |
+| `plasma` | `plasma-apply-wallpaperimage --fill-mode preserveAspectCrop <path>` |
 
 Only the selected backend's args are used. With `auto`, each backend keeps its own flags.
 
@@ -70,14 +73,105 @@ Drop the configured flags once:
 matuwall --no-backend-args
 ```
 
+## KDE Plasma
+
+Plasma draws its own wallpaper. Use the `plasma` backend:
+
+```toml
+[general]
+backend = "plasma"
+
+[backend.plasma]
+args = ["--fill-mode", "preserveAspectCrop"]
+```
+
+It runs `plasma-apply-wallpaperimage`, which sets the wallpaper on every desktop.
+
+`--fill-mode` takes `stretch`, `preserveAspectFit`, `preserveAspectCrop`, or `pad`.
+
+Plasma refuses a path that contains `'`. Matuwall reports this and does not apply. Rename the file to use it.
+
+`auto` picks `plasma` first inside a Plasma session. Plasma's desktop covers anything another daemon draws.
+
+## Custom command
+
+Use `command` for any other wallpaper setter:
+
+```toml
+[general]
+backend = "command"
+
+[backend.command]
+apply = "swww img {path}"
+```
+
+`{path}` becomes the absolute wallpaper path. It is required!
+
+More examples:
+
+| Setter | `apply` |
+| --- | --- |
+| swww | `"swww img {path}"` |
+| hyprpaper | `"hyprctl hyprpaper wallpaper ,{path}"` |
+| swaybg | `"/home/you/.local/bin/set-swaybg {path}"` (see below) |
+
+Matuwall splits the command on spaces and runs it without a shell. The path always stays one argument, even with spaces in it. Quotes, `~` and `$VARS` are not expanded. Use absolute paths.
+
+Matuwall waits for the command. A non-zero exit fails the apply. Hooks run only after it succeeds.
+
+`auto` never picks `command`. `args` and `--backend-arg` do not apply to it. Put flags in `apply` instead.
+
+For one run, give the command on the command line:
+
+```sh
+matuwall --backend-command "swww img {path}"
+```
+
+It replaces `apply` and selects `command`. You do not need `-b command`. If `-b` names another backend, that backend is used.
+
+Quote the whole command, so your shell passes it as one argument. Matuwall splits it itself.
+
+### swaybg
+
+`swaybg` does not exit. It keeps running to show the wallpaper. So Matuwall would wait forever.
+
+Use a wrapper that starts the new `swaybg` and returns at once:
+
+```sh
+#!/bin/sh
+# ~/.local/bin/set-swaybg
+# Start the new swaybg first, stop the old ones once it has drawn
+old=$(pgrep -x swaybg)
+setsid -f swaybg -i "$1" -m fill >/dev/null 2>&1
+if [ -n "$old" ]; then
+	setsid -f sh -c 'sleep 2; kill "$@"' sh $old >/dev/null 2>&1
+fi
+```
+
+Make it executable with `chmod +x`. Then point `apply` at it.
+
+The new `swaybg` opens on top of the old one. So the wallpaper switches as soon as it has drawn, with no blank frame. The old one is stopped 2 seconds later, in the background.
+
+Stopping the old one first would leave a blank screen while the new image loads. That took about 0.25 s for a 4K image and 0.7 s for 8K.
+
+Raise `sleep 2` if very large images still flash on a slow machine.
+
+The script replaces every `swaybg` you run, including ones started for other outputs.
+
+The same pattern works for other long running setters, like `wbg`.
+
 ## How `auto` works
 
 `auto` checks two things:
 
 1. The backend client is in `PATH`
-2. The daemon socket exists
+2. The backend is running
 
-Installed but stopped daemons are skipped
+For `awww` and `sweetbg`, running means the daemon socket exists. For `plasma`, it means `XDG_CURRENT_DESKTOP` contains `KDE`.
+
+Installed but stopped backends are skipped
+
+The order is `plasma`, `sweetbg`, then `awww`
 
 An explicit backend is not probed. Matuwall tries exactly what you requested
 

@@ -32,7 +32,9 @@ Detect a running backend:
 matuwall -b auto
 ```
 
-`auto` checks `sweetbg` first, then `awww`
+`auto` checks `plasma` first, then `sweetbg`, then `awww`
+
+On KDE Plasma, use `matuwall -b plasma`
 
 ---
 

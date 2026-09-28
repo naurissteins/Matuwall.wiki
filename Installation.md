@@ -42,6 +42,8 @@ Make sure `~/.local/bin` is in `PATH` when using this prefix.
 
 Install and start one supported daemon: [`awww`](https://codeberg.org/LGFae/awww) (awww is default) or [`sweetbg`](https://github.com/sweetwm/sweetbg)
 
+On KDE Plasma, no daemon is needed. Use `backend = "plasma"`
+
 Use `backend = "auto"` if you want Matuwall to pick the first running daemon.
 
 See [[Backends]] for details

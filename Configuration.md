@@ -56,17 +56,17 @@ Every key is optional. Missing keys use built-in defaults
 | Key | Default | What it does |
 | --- | --- | --- |
 | `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME`. A relative path uses the current directory and is made absolute at startup |
-| `backend` | `"awww"` | Backend: `awww`, `sweetbg`, or `auto` |
+| `backend` | `"awww"` | Backend: `awww`, `sweetbg`, `plasma`, `command`, or `auto` |
 
-`auto` selects the first installed and running daemon. It checks `sweetbg` before `awww`
+`auto` selects the first installed and running backend. It checks `plasma`, then `sweetbg`, then `awww`
 
 ---
 
-### `[backend.sweetbg]` and `[backend.awww]`
+### `[backend.sweetbg]`, `[backend.awww]`, and `[backend.plasma]`
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `args` | `[]` | Extra flags for that backend's `img` command, placed before the path |
+| `args` | `[]` | Extra flags for that backend's command, placed before the path |
 
 ```toml
 [backend.sweetbg]
@@ -74,6 +74,20 @@ args = ["--persist"]
 ```
 
 One argument per item. No shell is used. See [[Backends]]
+
+
+### `[backend.command]`
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `apply` | `""` | Command run by `backend = "command"`. Must contain `{path}` |
+
+```toml
+[backend.command]
+apply = "swww img {path}"
+```
+
+It runs without a shell. See [[Backends#custom-command]]
 
 ---
 
