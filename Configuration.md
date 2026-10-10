@@ -6,7 +6,7 @@ Matuwall reads:
 $XDG_CONFIG_HOME/matuwall/config.toml
 ```
 
-If `XDG_CONFIG_HOME` is unset, it uses:
+If `XDG_CONFIG_HOME` is unset or not an absolute path, it uses:
 
 ```text
 ~/.config/matuwall/config.toml
@@ -48,6 +48,8 @@ height = 169
 ```
 
 Every key is optional. Missing keys use built-in defaults
+
+An invalid value warns and uses that key's default. An unknown key or section warns and is skipped. The rest of the file still loads. A syntax error ignores the whole file
 
 ---
 

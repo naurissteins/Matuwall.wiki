@@ -11,6 +11,29 @@ matuwall --version
 matuwall --diagnose
 ```
 
+## NixOS
+
+Matuwall ships a flake. Add it as an input:
+
+```nix
+inputs.matuwall = {
+  url = "github:naurissteins/Matuwall";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Add `matuwall.overlays.default` to `nixpkgs.overlays`. Then install `pkgs.matuwall` through `home.packages` or `environment.systemPackages`.
+
+Without the overlay, use `matuwall.packages.${system}.default` directly.
+
+Try it without installing:
+
+```sh
+nix run github:naurissteins/Matuwall
+```
+
+Install a wallpaper daemon too. `awww` is in nixpkgs.
+
 ## Build from source
 
 Make sure you have: A C11 compiler, Meson 0.60 or newer, Ninja, `pkg-config`, `xkbcommon`, `libpng`, `libjpeg-turbo`, `libwebp`, `scdoc` (man pages only)
