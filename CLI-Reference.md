@@ -16,6 +16,7 @@ Options are processed from left to right. The last conflicting option wins
 | `--no-config` | Starts from built-in defaults |
 | `--print-config` | Prints the resolved TOML config and exits |
 | `-d`, `--directory DIR` | Uses another wallpaper directory |
+| `--recursive`, `--no-recursive` | Includes or skips subdirectories |
 | `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, `plasma`, `command` or `auto` |
 | `-o`, `--output NAME` | Opens on one monitor, such as `DP-1` |
 

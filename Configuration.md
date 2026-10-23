@@ -58,7 +58,11 @@ An invalid value warns and uses that key's default. An unknown key or section wa
 | Key | Default | What it does |
 | --- | --- | --- |
 | `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME`. A relative path uses the current directory and is made absolute at startup |
+| `recursive` | `false` | Also scans subdirectories |
 | `backend` | `"awww"` | Backend: `awww`, `sweetbg`, `plasma`, `command`, or `auto` |
+
+`recursive` skips hidden and symlinked directories. It stops at 8 levels or
+256 subdirectories, so big trees stay fast.
 
 `auto` selects the first installed and running backend. It checks `plasma`, then `sweetbg`, then `awww`
 
