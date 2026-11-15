@@ -103,6 +103,7 @@ It runs without a shell. See [[Backends#custom-command]]
 | --- | --- | --- |
 | `preview` | `false` | Shows the selected image behind the panel. Nothing is applied before `Enter` |
 | `close_on_focus_loss` | `false` | Closes when keyboard focus leaves Matuwall |
+| `close_on_apply` | `true` | Closes after `Enter` applies. `false` keeps the picker open. See below |
 | `position` | `"bottom"` | Uses `center`, `left`, `right`, `top`, or `bottom` |
 | `background` | `"#11111bff"` | Panel color in `#rrggbb` or `#rrggbbaa` format. `"none"` draws no panel |
 | `margin` | `34` | Padding between tiles and the panel edge |

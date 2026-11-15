@@ -35,6 +35,8 @@ An explicit `--config` file must exist and parse successfully
 | `--no-preview` | Disables the full-screen preview |
 | `--close-on-focus-loss` | Closes when keyboard focus leaves |
 | `--no-close-on-focus-loss` | Stays open when keyboard focus leaves |
+| `--close-on-apply` | Closes after `Enter` applies a wallpaper |
+| `--no-close-on-apply` | Stays open after `Enter` applies a wallpaper |
 | `--background COLOR` | Sets the panel color |
 | `-m`, `--margin N` | Sets panel padding to `0..4096` |
 | `--edge-margin N` | Sets the monitor edge gap to `0..4096` |
