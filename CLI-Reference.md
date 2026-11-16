@@ -63,6 +63,7 @@ matuwall --background none
 | `--carousel` | Enables the centered carousel |
 | `--no-carousel` | Uses the regular grid |
 | `--edge EDGE` | Uses `auto`, `clip`, `peek`, or `fade` carousel edges |
+| `--sort SORT` | Orders wallpapers by `name` or `color` |
 | `-c`, `--columns N` | Sets maximum columns or carousel tiles to `1..1024` |
 | `-r`, `--rows N` | Sets maximum visible rows to `1..1024` |
 | `-s`, `--spacing N` | Sets tile spacing to `0..4096` |
@@ -146,6 +147,44 @@ matuwall \
 Up to 16 non-empty commands are accepted. Each template can be at most 511 bytes before `{path}` expansion
 
 See [[Hooks]] for execution rules
+
+***
+
+## Without the picker
+
+| Option | What it does |
+| --- | --- |
+| `--restore` | Applies the remembered wallpaper again |
+| `--random` | Applies a random wallpaper, never the current one |
+| `--next` | Applies the wallpaper after the remembered one |
+| `--prev` | Applies the wallpaper before the remembered one |
+
+Each one applies and exits. No window opens. The backend, hooks and remembered
+selection work exactly like Enter in the picker
+
+`--next` and `--prev` use grid order, so they follow `sort`. They wrap around
+at both ends. With no remembered wallpaper, `--next` starts at the first one
+and `--prev` at the last
+
+`--restore` uses the exact remembered path, even outside the current directory.
+It fails when there is nothing to restore or the file is gone
+
+Use only one of them per run. Other options still apply, like `-d`, `-b`,
+`--sort` or `--no-hooks`
+
+Common uses:
+
+```sh
+# compositor autostart: bring back the wallpaper and colors
+matuwall --restore
+
+# key bindings
+matuwall --next
+matuwall --prev
+matuwall --random -d ~/Pictures/Photography
+```
+
+A failed apply returns `1`
 
 ***
 

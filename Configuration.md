@@ -119,6 +119,15 @@ The preview is a separate layer surface. Its namespace is `matuwall-preview` and
 ...layer_rule({ namespace = "matuwall", ...})
 ```
 
+#### Stay open after apply
+
+`close_on_apply = false` keeps the picker open. `Enter` applies the selection
+in the background, so you can try several wallpapers in a row.
+
+`Backspace` goes back to the wallpaper you started with. It selects it again
+and applies it if anything was applied since. With the default
+`close_on_apply = true` it only moves the selection back.
+
 ---
 
 ### `[input]`
@@ -153,8 +162,23 @@ Keyboard controls always remain available.
 | `visible_rows` | `1` | `1..1024` | Maximum rows in the regular grid |
 | `carousel` | `true` | Boolean | Uses a centered, single-axis strip |
 | `edge` | `"auto"` | `auto`, `clip`, `peek`, `fade` | What tiles do at the panel edges |
+| `sort` | `"name"` | `name`, `color` | Wallpaper order |
 
 Matuwall may show fewer columns or rows to fit the output. Tile size and spacing stay unchanged.
+
+#### Sort by color
+
+`sort = "color"` orders wallpapers by their dominant hue, from red through
+orange, green, blue and violet back to pink. Equal hues go darker to lighter.
+Mostly grey or black-and-white images come last, light to dark.
+
+- The first launch shows name order. The next launch is sorted.
+- New wallpapers appear at the end, in name order, until the next launch.
+- The grid never reorders while it is open.
+- An edited wallpaper keeps its old color until its thumbnail loads again.
+
+The background pass also fills the thumbnail cache, so later launches start
+warm. Deleting `~/.cache/matuwall/colors` relearns every color.
 
 The panel never grows past the output. A tile larger than the output is clipped at the panel edge.
 

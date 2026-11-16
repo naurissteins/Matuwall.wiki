@@ -40,6 +40,6 @@ matuwall -d ~/Pictures/Wallpapers --preview --carousel -b auto -c 3 -w 480 --hei
 matuwall -d ~/Pictures/Wallpapers --preview --no-carousel -b auto -c 3 -r 5 -w 280 --height 150 -p center  --background "#181825cc"
 ```
 
-Use the arrow keys to move. Press `Enter` to apply. Press `Escape` to cancel.
+Use the arrow keys to move, or `r` for a random wallpaper. Press `Enter` to apply. Press `Escape` to cancel.
 
 Command-line changes apply to one run. They never edit the config file

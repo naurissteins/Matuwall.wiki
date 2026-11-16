@@ -44,7 +44,9 @@ On KDE Plasma, use `matuwall -b plasma`
 matuwall
 ```
 
-Move with arrows or `h` `j` `k` `l`.
+Move with arrows or `h` `j` `k` `l`. Press `r` to jump to a random wallpaper.
+With `--preview`, pressing it a few times works like a shuffle.
+Press `Backspace` to go back to the wallpaper you started with.
 
 Press `Enter` to apply. Press `Escape` to leave the wallpaper unchanged
 
