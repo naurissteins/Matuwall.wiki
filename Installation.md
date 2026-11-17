@@ -34,6 +34,20 @@ nix run github:naurissteins/Matuwall
 
 Install a wallpaper daemon too. `awww` is in nixpkgs.
 
+## FreeBSD
+
+FreeBSD 15 is tested. Install the build dependencies as root:
+
+```sh
+pkg install meson ninja pkgconf wayland wayland-protocols libxkbcommon png jpeg-turbo webp scdoc
+```
+
+Then [build from source](#build-from-source). The default prefix is `/usr/local`.
+
+Install a wallpaper daemon too: `pkg install awww`.
+
+Matuwall needs `XDG_RUNTIME_DIR`. Most Wayland logins set it. Check it with `echo $XDG_RUNTIME_DIR`.
+
 ## Build from source
 
 Make sure you have: A C11 compiler, Meson 0.60 or newer, Ninja, `pkg-config`, `xkbcommon`, `libpng`, `libjpeg-turbo`, `libwebp`, `scdoc` (man pages only)

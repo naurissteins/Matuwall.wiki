@@ -25,7 +25,7 @@ Then run:
 matuwall
 ```
 
-See [[Installation]] if you build from source. See [[Quick Start]] for the first setup.
+See [[Installation]] for NixOS, FreeBSD, or building from source. See [[Quick Start]] for the first setup.
 
 ## Examples
 
