@@ -57,12 +57,63 @@ An invalid value warns and uses that key's default. An unknown key or section wa
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images. A leading `~` expands to `$HOME`. A relative path uses the current directory and is made absolute at startup |
+| `directory` | `"~/Pictures/Wallpapers"` | Directory scanned for images, or an array of up to 8. A leading `~` expands to `$HOME`. A relative path uses the current directory and is made absolute at startup |
 | `recursive` | `false` | Also scans subdirectories |
+| `list` | `""` | List file used instead of `directory`. `"-"` reads stdin |
+| `favorites` | `"~/.config/matuwall/favorites.txt"` | List file the `f` key adds to |
 | `backend` | `"awww"` | Backend: `awww`, `sweetbg`, `plasma`, `command`, or `auto` |
 
+Several directories are shown in the order you list them. Each one is sorted
+by name. A missing one is reported and skipped.
+
+```toml
+directory = ["~/Pictures/Wallpapers", "~/Pictures/Photography"]
+```
+
+The scan reads at most 8192 directory entries and keeps at most 4096 images
+
 `recursive` skips hidden and symlinked directories. It stops at 8 levels or
-256 subdirectories, so big trees stay fast.
+256 subdirectories. Subdirectory entries count toward the same 8192 limit.
+
+#### Wallpaper lists
+
+A list file holds one wallpaper path per line. Use it for favorites, or to
+pick from a filtered set.
+
+```text
+# favorites.txt
+~/Pictures/Wallpapers/forest.jpg
+city/night.png
+```
+
+- Relative paths are inside the first `directory`, so a list can hold bare
+  file names.
+  From stdin, they use the current directory.
+- Blank lines and `#` lines are skipped. So are names without a jpg, png or
+  webp extension.
+- The grid keeps the list's order. `sort = "color"` still reorders it.
+- `--next`, `--prev` and `--random` step through the list too.
+- A list is read like a directory listing, by name only. A missing file shows
+  as a failed tile.
+
+```sh
+matuwall --list ~/.config/matuwall/favorites.txt
+fd -e jpg sunset ~/Pictures | matuwall --list -
+```
+
+#### Favorites
+
+Press `f` to mark the selected wallpaper. Marked wallpapers are added to the
+`favorites` file when the picker closes, not on the key press. That keeps disk
+writes off the input path.
+
+- Wallpapers inside the first `directory` are written as bare names.
+- Wallpapers already in the file are skipped.
+- A ring flashes out from the tile to confirm the mark. It uses the `ring`
+  color, or the `spinner` color when `ring` is `none`.
+- To remove one, edit the file.
+
+Open your favorites with `matuwall --list ~/.config/matuwall/favorites.txt`.
 
 `auto` selects the first installed and running backend. It checks `plasma`, then `sweetbg`, then `awww`
 
@@ -165,6 +216,8 @@ Keyboard controls always remain available.
 | `sort` | `"name"` | `name`, `color` | Wallpaper order |
 
 Matuwall may show fewer columns or rows to fit the output. Tile size and spacing stay unchanged.
+It fits again if the output's resolution or scale changes while the picker is open.
+Thumbnails then re-render at the new scale.
 
 #### Sort by color
 

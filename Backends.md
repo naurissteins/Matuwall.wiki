@@ -23,6 +23,8 @@ Or change it for one run:
 matuwall -b sweetbg
 ```
 
+Matuwall checks the name when it loads the config. An unknown name in the file warns and uses `awww`. An unknown `-b` value is an error.
+
 ## Backend flags
 
 Add flags to the backend command with `args`:

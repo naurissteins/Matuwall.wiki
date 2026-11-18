@@ -15,8 +15,9 @@ Options are processed from left to right. The last conflicting option wins
 | `--config PATH` | Loads another config file `~` expands. Relative paths use the current directory |
 | `--no-config` | Starts from built-in defaults |
 | `--print-config` | Prints the resolved TOML config and exits |
-| `-d`, `--directory DIR` | Uses another wallpaper directory |
+| `-d`, `--directory DIR` | Uses another wallpaper directory. Repeat it for several; the first replaces the config |
 | `--recursive`, `--no-recursive` | Includes or skips subdirectories |
+| `--list FILE` | Reads wallpapers from a list file instead. `-` reads stdin |
 | `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, `plasma`, `command` or `auto` |
 | `-o`, `--output NAME` | Opens on one monitor, such as `DP-1` |
 
