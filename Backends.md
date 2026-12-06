@@ -75,6 +75,42 @@ Drop the configured flags once:
 matuwall --no-backend-args
 ```
 
+## One monitor at a time
+
+By default a wallpaper goes to every monitor. To set only the monitor the picker is on, pass `{output}`:
+
+```toml
+[backend.awww]
+args = ["-o", "{output}"]
+
+[backend.sweetbg]
+args = ["--output", "{output}"]
+```
+
+`{output}` becomes the output name, such as `DP-1`. Open the picker on each monitor to give each its own wallpaper.
+
+It also works in `[backend.command] apply` and in hooks.
+
+Without a window, `--restore`, `--random`, `--next` and `--prev` take the name from `--output`:
+
+```sh
+matuwall --random -o HDMI-A-1
+```
+
+Without `--output`, they cannot fill `{output}`. The apply fails, and hooks that use it are skipped.
+
+`--restore` gives every monitor its own wallpaper back. Hooks run once, for the newest. `--restore -o DP-1` restores only `DP-1`.
+
+The picker also starts on the wallpaper of the monitor it opens on.
+
+`--current -o DP-1` prints that monitor's wallpaper. Use it for a lock screen:
+
+```sh
+swaylock -i DP-1:"$(matuwall --current -o DP-1)" -i HDMI-A-1:"$(matuwall --current -o HDMI-A-1)"
+```
+
+An apply without `{output}` sets every monitor. It clears the per-monitor memory.
+
 ## KDE Plasma
 
 Plasma draws its own wallpaper. Use the `plasma` backend:

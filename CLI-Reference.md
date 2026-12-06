@@ -19,7 +19,7 @@ Options are processed from left to right. The last conflicting option wins
 | `--recursive`, `--no-recursive` | Includes or skips subdirectories |
 | `--list FILE` | Reads wallpapers from a list file instead. `-` reads stdin |
 | `-b`, `--backend NAME` | Uses `awww`, `sweetbg`, `plasma`, `command` or `auto` |
-| `-o`, `--output NAME` | Opens on one monitor, such as `DP-1` |
+| `-o`, `--output NAME` | Opens on one monitor, such as `DP-1`. Also fills `{output}` for `--restore`, `--random`, `--next` and `--prev`, and picks the output for `--current` |
 
 An explicit `--config` file must exist and parse successfully
 
@@ -70,7 +70,7 @@ matuwall --background none
 | `-s`, `--spacing N` | Sets tile spacing to `0..4096` |
 | `--radius N` | Sets the tile radius to `0..4096` |
 | `-w`, `--width N` | Sets thumbnail width to `1..16384` |
-| `--height N` | Sets thumbnail height to `1..16384` |
+| `--height N` | Sets thumbnail height to `1..16384`, or `auto` for the monitor's aspect |
 
 The grid may use fewer columns or rows to fit the output
 
@@ -159,6 +159,7 @@ See [[Hooks]] for execution rules
 | `--random` | Applies a random wallpaper, never the current one |
 | `--next` | Applies the wallpaper after the remembered one |
 | `--prev` | Applies the wallpaper before the remembered one |
+| `--current` | Prints the remembered wallpaper path |
 
 Each one applies and exits. No window opens. The backend, hooks and remembered
 selection work exactly like Enter in the picker
@@ -169,6 +170,14 @@ and `--prev` at the last
 
 `--restore` uses the exact remembered path, even outside the current directory.
 It fails when there is nothing to restore or the file is gone
+
+With `{output}` in the backend args, each monitor is remembered on its own.
+`--restore` brings all of them back and runs hooks once. `--restore -o DP-1`
+restores one. See [[Backends#one-monitor-at-a-time]]
+
+`--current` only prints. It applies nothing and opens no window. With `-o`, it
+prints that monitor's wallpaper, or the last one applied anywhere. It exits 1
+when nothing is remembered
 
 Use only one of them per run. Other options still apply, like `-d`, `-b`,
 `--sort` or `--no-hooks`

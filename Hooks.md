@@ -12,6 +12,8 @@ on_apply = [
 
 `{path}` becomes the same resolved path the backend gets.
 
+`{output}` becomes the name of the monitor the picker is on, such as `DP-1`. A hook that uses it is skipped when no output is known. See [[Backends#one-monitor-at-a-time]].
+
 Hooks start in the background. Matuwall does not wait for them.
 
 ## No shell is used

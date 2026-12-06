@@ -130,7 +130,7 @@ Open your favorites with `matuwall --list ~/.config/matuwall/favorites.txt`.
 args = ["--persist"]
 ```
 
-One argument per item. No shell is used. See [[Backends]]
+One argument per item. No shell is used. `{output}` becomes the picker's output name. See [[Backends#one-monitor-at-a-time]]
 
 
 ### `[backend.command]`
@@ -144,7 +144,7 @@ One argument per item. No shell is used. See [[Backends]]
 apply = "swww img {path}"
 ```
 
-It runs without a shell. See [[Backends#custom-command]]
+It runs without a shell. `{output}` becomes the picker's output name. See [[Backends#custom-command]]
 
 ---
 
@@ -262,9 +262,14 @@ tiles rest partly faded.
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
 | `width` | `300` | `1..16384` | Tile width in logical pixels. |
-| `height` | `169` | `1..16384` | Tile height in logical pixels. |
+| `height` | `169` | `1..16384` or `"auto"` | Tile height in logical pixels. |
 
 Changing either size creates new cache entries. Old entries are harmless.
+
+`height = "auto"` gives tiles the monitor's shape at the set `width`. With
+`width = 300`, a 1920x1080 monitor gets 300x169 tiles and a portrait
+1080x1920 one gets 300x533. Rotating a monitor while the picker is open
+resizes the tiles and regenerates their thumbnails.
 
 ## `[colors]`
 
@@ -293,7 +298,7 @@ on_apply = [
 ]
 ```
 
-`{path}` becomes the absolute wallpaper path, with symlinks resolved. Up to 16 hooks are accepted
+`{path}` becomes the absolute wallpaper path, with symlinks resolved. `{output}` becomes the picker's output name. Up to 16 hooks are accepted
 
 Hooks do not use a shell. See [[Hooks]] before adding shell syntax
 
